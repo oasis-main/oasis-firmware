@@ -3,33 +3,62 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Download Oasis Studio</title>
-  <meta name="description" content="Download Oasis Studio for macOS, Windows, or Linux." />
+  <title>Download O-X Studio — Built on Oasis-Firmware | Oasis-X</title>
+  <meta name="description" content="Download O-X Studio (built on Oasis-Firmware) for macOS, Windows, or Linux." />
   <link rel="icon" href="icon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("ox-site-theme");
+        if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="site">
     <div class="wrap">
-      <a class="logo" href="./"><img src="icon.svg" alt="" /> Oasis Studio</a>
-      <nav>
+      <a class="logo" href="./">
+        <img src="icon.svg" alt="" />
+        <span>O-X Studio</span>
+        <span class="logo-sub">Oasis-Firmware</span>
+      </a>
+      <nav aria-label="Primary">
         <a href="./">Overview</a>
         <a href="download.html" aria-current="page">Download</a>
         <a href="https://github.com/oasis-main/oasis-firmware">Source</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch color theme">[Paper]</button>
       </nav>
     </div>
   </header>
 
   <main>
-    <div class="wrap hero" style="padding-bottom: 16px">
-      <h1>Download Oasis Studio</h1>
-      <p class="lede">Free and open source under the Apache License 2.0. No account needed.</p>
+    <div class="wrap hero" style="padding-bottom: 36px">
+      <div class="eyebrow">
+        <span class="stamp teal">[V0.1]</span>
+        <span class="stamp">[BETA]</span>
+        <span class="stamp cyan">[SHA256]</span>
+        <span>macOS · Windows · Linux</span>
+      </div>
+      <h1>Download O-X Studio</h1>
+      <p class="lede">Free and open source under the Apache License 2.0. Built on <code>oasis-firmware</code>. Works offline with no account needed.</p>
     </div>
 
-    <section style="padding-top: 0">
+    <section>
       <div class="wrap">
+        <div class="sec-head">
+          <span class="sec-index">01</span>
+          <div>
+            <h2>Latest release installers</h2>
+            <p class="sub">Fetched directly from GitHub Releases with zero tracking or cookies.</p>
+          </div>
+        </div>
         <div class="card" id="downloads">
-          <p class="small">Reading the newest release from GitHub…</p>
+          <p class="meta-strip">Reading the newest release from GitHub…</p>
           <noscript><p>Open <a href="https://github.com/oasis-main/oasis-firmware/releases">the releases page</a> to download.</p></noscript>
         </div>
       </div>
@@ -37,26 +66,34 @@
 
     <section>
       <div class="wrap">
-        <h2>Install notes</h2>
-        <p class="sub">Version 0.1 is not yet signed by Apple or Microsoft. Your computer warns you the first time. These steps open the app.</p>
+        <div class="sec-head">
+          <span class="sec-index">02</span>
+          <div>
+            <h2>Install notes</h2>
+            <p class="sub">Version 0.1 is not yet signed by Apple or Microsoft. Your computer warns you the first time. These steps open the app.</p>
+          </div>
+        </div>
         <div class="grid">
           <div class="card">
+            <span class="card-index">ARM64 / X64 · DMG</span>
             <h3>macOS 11 or later</h3>
             <ul>
-              <li>Open the <code>.dmg</code> and drag Oasis Studio to Applications.</li>
+              <li>Open the <code>.dmg</code> and drag O-X Studio to Applications.</li>
               <li>Open the app. macOS stops the app the first time.</li>
-              <li>Open System Settings → Privacy &amp; Security. Click <b>Open Anyway</b>.</li>
+              <li>Open System Settings → Privacy &amp; Security. Click <strong>Open Anyway</strong>.</li>
             </ul>
           </div>
           <div class="card">
+            <span class="card-index">X64 · EXE / MSI</span>
             <h3>Windows 10 or 11</h3>
             <ul>
               <li>Run the <code>-setup.exe</code> or the <code>.msi</code>.</li>
-              <li>If SmartScreen shows a warning, click <b>More info</b>, then <b>Run anyway</b>.</li>
+              <li>If SmartScreen shows a warning, click <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
               <li>Board drivers: CP210x and CH340 boards can need the vendor's USB driver.</li>
             </ul>
           </div>
           <div class="card">
+            <span class="card-index">APPIMAGE / DEB / RPM</span>
             <h3>Linux</h3>
             <ul>
               <li>AppImage: <code>chmod +x Oasis*.AppImage</code>, then run the file.</li>
@@ -70,10 +107,16 @@
 
     <section>
       <div class="wrap">
-        <h2 id="tools">Flash and simulator tools</h2>
-        <p class="sub">Oasis Studio uses the standard open-source flash tools and simulators. One script installs the tools for your system. The script installs only what is missing, checks the SHA-256 hash of each download, and asks before each step that needs sudo. Read the script before you run it.</p>
-        <div class="grid">
+        <div class="sec-head">
+          <span class="sec-index">03</span>
+          <div>
+            <h2 id="tools">Flash and simulator tools</h2>
+            <p class="sub">O-X Studio uses the standard open-source flash tools and simulators. One script installs the tools for your system, checks the <span class="stamp">[SHA256]</span> hash of each download, and asks before each step that needs sudo. Read the script before you run it.</p>
+          </div>
+        </div>
+        <div class="grid two">
           <div class="card">
+            <span class="card-index">UNIX · BASH</span>
             <h3>macOS and Ubuntu</h3>
             <pre><code>curl -fsSLO https://raw.githubusercontent.com/oasis-main/oasis-firmware/master/scripts/setup/setup.sh
 less setup.sh
@@ -81,6 +124,7 @@ bash setup.sh</code></pre>
             <p class="small">macOS needs <a href="https://brew.sh">Homebrew</a>. Ubuntu 22.04 or later.</p>
           </div>
           <div class="card">
+            <span class="card-index">POWERSHELL</span>
             <h3>Windows 10 or 11</h3>
             <pre><code>Invoke-WebRequest -UseBasicParsing -OutFile setup.ps1 https://raw.githubusercontent.com/oasis-main/oasis-firmware/master/scripts/setup/setup.ps1
 notepad setup.ps1
@@ -88,14 +132,23 @@ powershell -ExecutionPolicy Bypass -File setup.ps1</code></pre>
             <p class="small">No administrator permission needed. Programs go in your user folder.</p>
           </div>
         </div>
-        <p class="small">The default set is the flash tools: arduino-cli and the Arduino AVR core, avrdude, espflash, probe-rs, picotool, and mpremote. Add <code>--tools full</code> (Windows: <code>-Tools full</code>) for Rust and the simulators. <code>--dry-run</code> shows the plan and installs nothing. Manual steps for each tool: <a href="https://github.com/oasis-main/oasis-firmware/blob/master/docs/INSTALL_TOOLCHAINS.md">docs/INSTALL_TOOLCHAINS.md</a>.</p>
+        <p class="small" style="margin-top: 16px; max-width: 66ch;">
+          The default set is the flash tools: <code>arduino-cli</code> and the Arduino AVR core, <code>avrdude</code>, <code>espflash</code>, <code>probe-rs</code>, <code>picotool</code>, and <code>mpremote</code>.
+          Add <code>--tools full</code> (Windows: <code>-Tools full</code>) for Rust and the simulators. <code>--dry-run</code> shows the plan and installs nothing.
+          Manual steps for each tool: <a href="https://github.com/oasis-main/oasis-firmware/blob/master/docs/INSTALL_TOOLCHAINS.md">docs/INSTALL_TOOLCHAINS.md</a>.
+        </p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Build from source</h2>
-        <p class="sub">Needs Rust (stable) and Node.js 20 or later. Linux also needs the WebKitGTK and libudev development packages.</p>
+        <div class="sec-head">
+          <span class="sec-index">04</span>
+          <div>
+            <h2>Build from source</h2>
+            <p class="sub">Needs Rust (stable) and Node.js 20 or later. Linux also needs the WebKitGTK and libudev development packages.</p>
+          </div>
+        </div>
         <pre><code>git clone https://github.com/oasis-main/oasis-firmware
 cd oasis-firmware/desktop
 npm ci
@@ -107,7 +160,7 @@ npm run tauri build</code></pre>
 
   <footer class="site">
     <div class="wrap">
-      <span>Oasis Studio is part of oasis-firmware. Apache License 2.0.</span>
+      <span>O-X Studio · Built on oasis-firmware · Apache-2.0</span>
       <a href="https://github.com/oasis-main/oasis-firmware">GitHub</a>
       <a href="https://github.com/oasis-main/oasis-firmware/issues">Report a problem</a>
     </div>

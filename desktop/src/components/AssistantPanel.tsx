@@ -23,17 +23,20 @@ export function AssistantPanel() {
         {TOOLS.map((t) => (
           <li key={t.name}>
             <span className="tool">{t.name}</span>{" "}
-            <span className={t.class === "observe" ? "ok" : "warn"}>({t.class === "observe" ? "read" : "you confirm"})</span>
-            <div className="muted">{t.summary}</div>
+            <span className={t.class === "observe" ? "stamp ok" : "stamp warn"}>
+              {t.class === "observe" ? "[READ]" : "[CONFIRM]"}
+            </span>
+            <div className="muted" style={{ marginTop: 3 }}>{t.summary}</div>
           </li>
         ))}
       </ul>
       <div className="lock">
-        <b>Chat is not on yet.</b>
+        <span className="stamp teal" style={{ marginBottom: 6 }}>[OFFLINE]</span>
+        <div style={{ fontWeight: 600, marginBottom: 4 }}>Chat is not on yet.</div>
         <p className="muted" style={{ marginBottom: 0 }}>
-          Sign-in to an Oasis account turns on the chat in a later release. Everything else in Oasis Studio works
+          Sign-in to an Oasis account turns on the chat in a later release. Everything else in O-X Studio works
           offline, with no account. Agents outside the app can use the same tools through the MCP server
-          (oasis-studio-mcp).
+          (<span className="mono">oasis-studio-mcp</span>).
         </p>
       </div>
     </aside>
