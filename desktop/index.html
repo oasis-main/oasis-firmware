@@ -3,7 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Oasis Studio</title>
+    <title>O-X Studio — Oasis-Firmware</title>
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("ox-studio-theme");
+          if (t === "paper" || t === "carbon") {
+            document.documentElement.setAttribute("data-theme", t);
+          } else {
+            document.documentElement.setAttribute("data-theme", "carbon");
+          }
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "carbon");
+        }
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

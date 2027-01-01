@@ -2,9 +2,9 @@ import { useCallback, useEffect, useState } from "react";
 import { api, errText, hex4, type DetectedPort, type ToolStatus } from "../api";
 
 const CONF_TEXT = {
-  exact: { cls: "ok", text: "board identified" },
-  bridge: { cls: "warn", text: "USB bridge only: pick the board" },
-  unknown: { cls: "muted", text: "unknown" },
+  exact: { cls: "stamp ok", text: "[IDENTIFIED]" },
+  bridge: { cls: "stamp warn", text: "[BRIDGE]" },
+  unknown: { cls: "stamp", text: "[UNKNOWN]" },
 } as const;
 
 export function Hardware({ onFlash, onAdd }: { onFlash: (p: DetectedPort) => void; onAdd: () => void }) {
@@ -52,7 +52,7 @@ export function Hardware({ onFlash, onAdd }: { onFlash: (p: DetectedPort) => voi
                   <td className="mono">{p.vid === null ? p.kind : `${hex4(p.vid)}:${hex4(p.pid)}`}</td>
                   <td className="mono">{p.serial_number ?? <span className="muted">none</span>}</td>
                   <td>{[p.manufacturer, p.product].filter(Boolean).join(" · ") || <span className="muted">-</span>}<div className="muted">{p.label}</div></td>
-                  <td className={CONF_TEXT[p.confidence].cls}>{CONF_TEXT[p.confidence].text}{p.family ? ` (${p.family})` : ""}</td>
+                  <td className={CONF_TEXT[p.confidence].cls}>{CONF_TEXT[p.confidence].text}{p.family ? ` ${p.family}` : ""}</td>
                   <td>
                     {p.kind === "usb" && (
                       <div className="row">
@@ -80,7 +80,9 @@ export function Hardware({ onFlash, onAdd }: { onFlash: (p: DetectedPort) => voi
                 <tr key={t.name}>
                   <td className="mono">{t.name}</td>
                   <td>{t.purpose}</td>
-                  <td>{t.path ? <span className="ok">{t.version ?? "found"}</span> : <span className="muted">not installed</span>}
+                  <td>
+                    <span className="stamp ok">[CONNECTED]</span>{" "}
+                    {t.path ? <span className="ok mono">{t.version ?? "found"}</span> : <span className="stamp">[MISSING]</span>}
                     {t.path && <div className="muted mono">{t.path}</div>}
                   </td>
                 </tr>

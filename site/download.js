@@ -40,6 +40,27 @@
   var mine = detectOs();
   var mineLabel = OS.filter(function (o) { return o.id === mine; }).map(function (o) { return o.label; })[0];
 
+  // Theme detent toggle (Paper / Carbon) persisted in localStorage.
+  var toggle = document.getElementById("theme-toggle");
+  function currentTheme() {
+    var attr = document.documentElement.getAttribute("data-theme");
+    if (attr === "light" || attr === "dark") return attr;
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  function syncToggleLabel() {
+    if (!toggle) return;
+    toggle.textContent = currentTheme() === "dark" ? "[CARBON]" : "[PAPER]";
+  }
+  if (toggle) {
+    syncToggleLabel();
+    toggle.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("ox-site-theme", next); } catch (e) {}
+      syncToggleLabel();
+    });
+  }
+
   // Overview page: name the user's OS on the main button.
   var cta = document.getElementById("cta-download");
   if (cta && mineLabel) cta.textContent = "Download for " + mineLabel;
@@ -49,7 +70,8 @@
 
   function showNoRelease(reason) {
     target.innerHTML = "";
-    var box = el("div", { class: "card" });
+    var box = el("div", {});
+    box.appendChild(el("span", { class: "card-index" }, "RELEASE STATUS"));
     box.appendChild(el("h3", {}, "No installer is published yet"));
     box.appendChild(el("p", {}, reason));
     var p = el("p", {});
@@ -67,10 +89,10 @@
     })
     .then(function (releases) {
       var rel = releases.filter(function (r) { return !r.draft && /^studio-v/.test(r.tag_name); })[0];
-      if (!rel) return showNoRelease("Oasis Studio has no published release on GitHub at this time.");
+      if (!rel) return showNoRelease("O-X Studio has no published release on GitHub at this time.");
 
       target.innerHTML = "";
-      var head = el("p", { class: "small" });
+      var head = el("p", { class: "meta-strip", style: "margin-top:0;margin-bottom:18px" });
       head.appendChild(document.createTextNode("Version " + rel.tag_name.replace(/^studio-v/, "") + " · published " + new Date(rel.published_at).toLocaleDateString() + " · "));
       head.appendChild(el("a", { href: rel.html_url }, "release notes"));
       target.appendChild(head);
